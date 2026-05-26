@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>GraceSwat 全量 LOD 批处理结果</title>
+  <style>
+    body { margin: 0; background: #101418; color: #edf3f7; font-family: "Segoe UI", "Microsoft YaHei", Arial, sans-serif; }
+    main { max-width: 1200px; margin: 0 auto; padding: 28px; }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    h2 { margin-top: 28px; font-size: 18px; }
+    p, li { color: #b7c4cf; line-height: 1.7; }
+    code { color: #d8ecff; background: #1c2730; padding: 2px 5px; border-radius: 4px; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 14px; }
+    th, td { border: 1px solid #35424d; padding: 9px; vertical-align: top; overflow-wrap: anywhere; }
+    th { background: #202a33; color: #f4f8fb; }
+    a { color: #8fd4ff; }
+    .ok { color: #a5f3c2; }
+    .warn { color: #ffd38a; }
+    .bad { color: #ff9b9b; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>GraceSwat 全量 LOD 批处理结果</h1>
+  <p>这次把之前 3 个已成功 pilot 部件和剩余 306 个部件合并统计。流程是：密度扫描 → 按面数决定最高 LOD → 逐级向下 QuadRemesher → 每件写 checkpoint → 多角度 QA → 失败件停手标记。</p>
+
+  <h2>总体结果</h2>
+  <table>
+    <thead><tr><th>范围</th><th>数量</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>总部件</td><td>309</td><td>来自密度扫描清单。</td></tr>
+      <tr><td class="ok">完整生成</td><td>187</td><td>批处理 184 个，加之前 pilot 成功的 <code>Merged_G9o.081</code>、<code>Merged_G9o.080</code>、<code>Merged_G9o.109</code>。</td></tr>
+      <tr><td class="warn">部分生成</td><td>10</td><td>至少产出一个 LOD，但某些更低档 QR 无结果或明显高于目标。</td></tr>
+      <tr><td>低模直通</td><td>110</td><td>低于重拓扑阈值，保留原网格作为最高可用档，不浪费 QR。</td></tr>
+      <tr><td class="bad">失败停手</td><td>2</td><td><code>Merged_G9o.148</code> 与 <code>GracePurebody</code> 各档都未返回 QR 结果。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>主要产物</h2>
+  <ul>
+    <li>整合结果 blend：<a href="../lod_work/runs/lod_batch_all_20260525_02/GraceSwat_LOD_All_Result.blend">GraceSwat_LOD_All_Result.blend</a></li>
+    <li>剩余 306 件批处理 blend：<a href="../lod_work/runs/lod_batch_all_20260525_02/GraceSwat_LOD_Batch_Result.blend">GraceSwat_LOD_Batch_Result.blend</a></li>
+    <li>亮色 QA HTML：<a href="../lod_work/runs/lod_batch_all_20260525_02/lod_batch_qa_bright.html">lod_batch_qa_bright.html</a></li>
+    <li>原始 QA HTML：<a href="../lod_work/runs/lod_batch_all_20260525_02/lod_batch_qa.html">lod_batch_qa.html</a></li>
+    <li>机器可读状态：<a href="../lod_work/runs/lod_batch_all_20260525_02/lod_batch_state.json">lod_batch_state.json</a></li>
+    <li>前三件 pilot QA：<a href="../lod_work/runs/lod_pilot_20260525_02/lod_quadremesher_pilot_report_bright.html">lod_quadremesher_pilot_report_bright.html</a></li>
+  </ul>
+
+  <h2>失败 / 需要人工处理</h2>
+  <table>
+    <thead><tr><th>部件</th><th>源面数</th><th>状态</th><th>建议</th></tr></thead>
+    <tbody>
+      <tr><td><code>Merged_G9o.148</code></td><td>251,520</td><td class="bad">LOD1-LOD4 均 no_result</td><td>不要继续盲跑。建议拆分背包主体或先做清理/封口后再单独重试。</td></tr>
+      <tr><td><code>GracePurebody</code></td><td>2,884,091</td><td class="bad">LOD1-LOD4 均 no_result</td><td><code>Body</code> 已成功生成 LOD 链；这个更像重复/备用身体源，需要确认是否保留。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>部分完成清单</h2>
+  <p>这些不是完全失败，已经有可用 LOD 结果，但某些目标档没有返回结果。报告中保留了每档状态。</p>
+  <p><code>Merged_G9o.041</code>, <code>Merged_G9o.155</code>, <code>MH_Face_LOD0</code>, <code>Merged_G9o.171</code>, <code>MH_Face_LOD1</code>, <code>MH_Face_LOD2</code>, <code>MH_Body_LOD1</code>, <code>MH_Face_LOD3</code>, <code>MH_Body_LOD2</code>, <code>Merged_G9o.001</code></p>
+
+  <h2>验证</h2>
+  <ul>
+    <li>全量队列状态：<code>complete</code>。</li>
+    <li>剩余 306 件批处理生成 348 个 LOD 结果网格，结果面数合计约 3,544,961。</li>
+    <li>前三件 pilot 额外生成 12 个 LOD 结果网格，并已合并到整合结果 blend。</li>
+    <li>亮色 QA 已为 348 个 batch LOD 结果重渲染四视角，避免原材质过暗影响目视检查。</li>
+  </ul>
+</main>
+</body>
+</html>

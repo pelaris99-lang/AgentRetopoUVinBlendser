@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phase 2 - Source Candidate Visual Difference QA - Grace Agent Retopo 验收报告</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --panel: #ffffff;
+      --ink: #162033;
+      --muted: #5d6778;
+      --line: #d9deea;
+      --accent: #2364aa;
+      --ok: #1f8a5b;
+      --warn: #ad6b00;
+      --bad: #b42318;
+      --chip: #edf2f9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 14px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    }
+    header {
+      padding: 28px 36px;
+      background: #111827;
+      color: #fff;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    header p { margin: 0; color: #cbd5e1; }
+    main {
+      max-width: 1180px;
+      margin: 24px auto 56px;
+      padding: 0 24px;
+    }
+    section {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px;
+      margin: 18px 0;
+      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 15px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      background: #fbfcff;
+    }
+    .label {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+    .value {
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .chip {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--chip);
+      color: var(--ink);
+      margin: 0 6px 6px 0;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .status-accepted { color: var(--ok); }
+    .status-warning { color: var(--warn); }
+    .status-rejected { color: var(--bad); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 9px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    figure {
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0f172a;
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      background: #111827;
+    }
+    figcaption {
+      padding: 8px 10px;
+      color: #dbe4f0;
+      font-size: 12px;
+    }
+    .note {
+      border-left: 4px solid var(--accent);
+      padding: 10px 12px;
+      background: #eef5ff;
+      color: #24364f;
+      border-radius: 4px;
+    }
+    .qa-pass { color: var(--ok); font-weight: 700; }
+    .qa-warn { color: var(--warn); font-weight: 700; }
+    .qa-fail { color: var(--bad); font-weight: 700; }
+    code {
+      background: #edf2f7;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    @media (max-width: 900px) {
+      .grid, .grid.two { grid-template-columns: 1fr; }
+      header { padding: 22px; }
+      main { padding: 0 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Phase 2 - Source Candidate Visual Difference QA</h1>
+    <p>Grace Agent Retopo 阶段验收报告 · 2026-05-25T03:18:37 · 生成批次 phase_02_visual_compare_small_20000_adaptive70</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>验收结论</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="label">阶段状态</div>
+          <div class="value status-accepted">Accepted</div>
+        </div>
+        <div class="card">
+          <div class="label">主对象</div>
+          <div class="value">Merged_G9o.081</div>
+        </div>
+        <div class="card">
+          <div class="label">主路线</div>
+          <div class="value">quadremesher_baseline_visual_qa</div>
+        </div>
+        <div class="card">
+          <div class="label">下一动作</div>
+          <div class="value">Use this candidate as the current visual baseline, then test local seam and crease guide refinements</div>
+        </div>
+      </div>
+      <p class="note">The accepted QuadRemesher 20k/adaptive70 candidate was rendered against the high-density source from identical camera positions. Difference heatmaps show the largest changes at silhouette/open boundaries and localized folds, while the aggregate changed-pixel ratio remains below one percent across fixed QA views.</p>
+    </section>
+
+    <section>
+      <h2>本阶段交付物</h2>
+      <p>本阶段产物包含报告模板、生成脚本、现有实验证据汇总和下一阶段入口。</p>
+      <div><span class="chip">visual_compare_json</span><span class="chip">source_renders</span><span class="chip">candidate_renders</span><span class="chip">diff_heatmaps</span><span class="chip">html_acceptance_report</span></div>
+    </section>
+
+    <section>
+      <h2>路线判断</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>证据</th>
+            <th>结果</th>
+            <th>置信度/备注</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>实际重拓扑设置</td><td>20000</td><td>{&quot;target_count&quot;: 20000, &quot;adaptive_size&quot;: 70.0, &quot;adapt_quad_count&quot;: true, &quot;use_vertex_color&quot;: false, &quot;use_materials&quot;: false, &quot;use_normals&quot;: false, &quot;autodetect_hard_edges&quot;: true, &quot;symmetry_x&quot;: false, &quot;symmetry_y&quot;: false, &quot;symmetry_z&quot;: false}</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>指标 QA</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>检查项</th>
+            <th>结果</th>
+            <th>阈值/解释</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>visual mean abs RGB</td><td>0.000409</td><td>source/candidate render difference</td><td><span class="qa-warn">WARN</span></td></tr>
+<tr><td>visual changed pixel ratio</td><td>0.001862</td><td>mean ratio across fixed QA views</td><td><span class="qa-warn">WARN</span></td></tr>
+<tr><td>front mean/chg</td><td>0.000594 / 0.002433</td><td>per-view pixel evidence</td><td><span class="qa-warn">WARN</span></td></tr>
+<tr><td>side mean/chg</td><td>0.00025 / 0.001154</td><td>per-view pixel evidence</td><td><span class="qa-warn">WARN</span></td></tr>
+<tr><td>top mean/chg</td><td>0.000162 / 0.001124</td><td>per-view pixel evidence</td><td><span class="qa-warn">WARN</span></td></tr>
+<tr><td>three_quarter mean/chg</td><td>0.000628 / 0.002738</td><td>per-view pixel evidence</td><td><span class="qa-warn">WARN</span></td></tr>
+<tr><td>结果面数</td><td>25380</td><td>候选拓扑规模</td><td><span class="qa-pass">PASS</span></td></tr>
+<tr><td>结果四边/三角/多边形</td><td>25366 / 14 / 0</td><td>三角和多边形越少越好</td><td><span class="qa-pass">PASS</span></td></tr>
+<tr><td>结果尺寸</td><td>[1.166309, 0.384796, 0.196308]</td><td>与源 bbox 对齐检查</td><td><span class="qa-pass">PASS</span></td></tr>
+<tr><td>执行成功</td><td>True</td><td>operator/engine completion</td><td><span class="qa-pass">PASS</span></td></tr>
+<tr><td>耗时</td><td>33.721 s</td><td>性能记录</td><td><span class="qa-pass">PASS</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>多视角目视检查</h2>
+      <div class="grid">
+        <figure>
+          <img src="file:///C:/Users/Siyuan%20Ouyang/OneDrive/Art/3D/CodexWorkSpace/Projects/GraceSwat/agent_retopo/runs/visual_compare_small_20000_adaptive70_v2/diff/small_20000_adaptive70_diff_front.png" alt="Front view">
+          <figcaption>Front · 检查正面轮廓、开口和显著形体。</figcaption>
+        </figure>
+        <figure>
+          <img src="file:///C:/Users/Siyuan%20Ouyang/OneDrive/Art/3D/CodexWorkSpace/Projects/GraceSwat/agent_retopo/runs/visual_compare_small_20000_adaptive70_v2/diff/small_20000_adaptive70_diff_side.png" alt="Side view">
+          <figcaption>Side · 检查厚度、袖管/身体深度和投影偏差。</figcaption>
+        </figure>
+        <figure>
+          <img src="file:///C:/Users/Siyuan%20Ouyang/OneDrive/Art/3D/CodexWorkSpace/Projects/GraceSwat/agent_retopo/runs/visual_compare_small_20000_adaptive70_v2/diff/small_20000_adaptive70_diff_top.png" alt="Top view">
+          <figcaption>Top · 检查顶部边界、左右结构和重叠风险。</figcaption>
+        </figure>
+        <figure>
+          <img src="file:///C:/Users/Siyuan%20Ouyang/OneDrive/Art/3D/CodexWorkSpace/Projects/GraceSwat/agent_retopo/runs/visual_compare_small_20000_adaptive70_v2/diff/small_20000_adaptive70_diff_three_quarter.png" alt="Three quarter view">
+          <figcaption>Three-quarter · 检查综合形体、褶皱和视觉可接受度。</figcaption>
+        </figure>
+      </div>
+      <h3>Agent 目视判断</h3>
+      <p>The source and candidate silhouettes align closely in the fixed QA views. The heatmaps concentrate on expected remeshing loss zones: collar/opening borders, sleeve wrinkles, panel edges, and a few high-frequency fold ridges. This supports keeping 20k/adaptive70 as the current visual baseline, with later local repairs focused on openings and fold-sensitive seam areas.</p>
+    </section>
+
+    <section>
+      <h2>拓扑/UV 细节</h2>
+      <div class="grid two">
+        <div class="card">
+          <h3>拓扑</h3>
+          <table>
+            <tbody>
+              <tr><td>结果 vertices</td><td>25488</td></tr>
+<tr><td>结果 faces</td><td>25380</td></tr>
+<tr><td>结果 quads</td><td>25366</td></tr>
+<tr><td>结果 triangles</td><td>14</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h3>UV</h3>
+          <table>
+            <tbody>
+              <tr><td>UV 状态</td><td>本阶段未执行 UV，仅保留占位</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>风险和遗留问题</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>风险</th>
+            <th>影响</th>
+            <th>处理方案</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>候选仍含三角面</td><td>可能影响变形或后续 UV</td><td>记录位置，后续用局部 patch repair</td></tr>
+<tr><td>UV 尚未验证</td><td>拓扑通过不代表可贴图</td><td>Phase 5/6 开始 UV inventory 和 checker QA</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>下一阶段计划</h2>
+      <p>Use this candidate as the current visual baseline, then test local seam and crease guide refinements</p>
+    </section>
+  </main>
+</body>
+</html>

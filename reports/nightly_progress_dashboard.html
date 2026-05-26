@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grace Agent Retopo Nightly Progress</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --ink: #172033;
+      --muted: #657083;
+      --panel: #fff;
+      --line: #d8deea;
+      --accent: #245f9f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 14px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    }
+    header {
+      padding: 30px 38px;
+      color: #fff;
+      background: #111827;
+    }
+    header h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: 0; }
+    header p { margin: 0; color: #cbd5e1; }
+    main { max-width: 1180px; margin: 24px auto 56px; padding: 0 24px; }
+    section {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px;
+      margin: 18px 0;
+      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+    }
+    h2 { margin: 0 0 10px; font-size: 18px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .report-card {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      margin: 12px 0;
+      background: #fbfcff;
+    }
+    .thumb {
+      display: grid;
+      place-items: center;
+      min-height: 150px;
+      background: #0f172a;
+      border-radius: 6px;
+      overflow: hidden;
+      color: #cbd5e1;
+    }
+    .thumb img { width: 100%; height: 150px; object-fit: contain; display: block; }
+    .meta { color: var(--muted); font-size: 12px; }
+    .status { display: inline-block; margin: 4px 0 8px; padding: 3px 9px; border-radius: 999px; background: #edf2f9; font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border-bottom: 1px solid var(--line); padding: 9px 8px; text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-size: 12px; text-transform: uppercase; }
+    li { margin: 6px 0; }
+    @media (max-width: 780px) {
+      main { padding: 0 14px; }
+      .report-card { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Grace Agent Retopo Nightly Progress</h1>
+    <p>Generated 2026-05-25T09:51:09 · report index for the overnight agent run</p>
+  </header>
+  <main>
+    <section>
+      <h2>Phase Reports</h2>
+      
+            <article class="report-card">
+              <a class="thumb" href="file:///C:/Users/Siyuan%20Ouyang/OneDrive/Art/3D/CodexWorkSpace/Projects/GraceSwat/agent_retopo/reports/phase_00_project_harness.html">
+                <img src="file:///C:/Users/Siyuan%20Ouyang/OneDrive/Art/3D/CodexWorkSpace/Projects/GraceSwat/agent_retopo/runs/quadremesher_small_20000_adaptive70/renders/quadremesher_result_front.png" alt="report preview">
+              </a>
+              <div>
+                <div class="meta">phase_00_project_harness.html</div>
+                <h2><a href="file:///C:/Users/Siyuan%20Ouyang/OneDrive/Art/3D/CodexWorkSpace/Projects/GraceSwat/agent_retopo/reports/phase_00_project_harness.html">Phase 0 - Project Harness and Evidence Loop</a></h2>
+                <div class="status">Needs Retry</div>
+                <p>Phase 0 已具备可重复实验闭环：scene probe、dry-run plan、QuadRemesher candidate、固定视角渲染、实验记录与 HTML 验收报告模板。当前状态为 needs_retry，是因为报告生成器刚落地，下一步需要把 UV inventory 和源/结果并排差分图接入。</p>
+              </div>
+            </article>
+            
+
+            <article class="report-card">
+              <a class="thumb" href="file:///C:/Users/Siyuan%20Ouyang/OneDrive/Art/3D/CodexWorkSpace/Projects/GraceSwat/agent_retopo/reports/phase_02_visual_compare_large_30000_adaptive60.html">
+                <img src="file:///C:/Users/Siyuan%20Ouyang/OneDrive/Art/3D/CodexWorkSpace/Projects/GraceSwat/agent_retopo/runs/visual_compare_large_30000_adaptive60/diff/large_30000_adaptive60_diff_front.png" alt="report preview">
+              </a>
+              <div>
+                <div class="meta">phase_02_visual_compare_large_30000_adaptive60.html</div>
+                <h2><a href="file:///C:/Users/Siyuan%20Ouyang/OneDrive/Art/3D/CodexWorkSpace/Projects/GraceSwat/agent_retopo/reports/phase_02_visual_compare_large_30000_adaptive60.html">Phase 2 - Organic Body Visual Difference QA</a></h2>
+                <div class="status">Accepted</div>
+                <p>The 30k/adaptive60 organic-body candidate was rendered against the high-density source from identical cameras. The aggregate changed-pixel ratio is near 0.1%, with differences mainly along silhouettes and subtle fold/limb detail bands.</p>
+              </div>
+            </article>
+            
+
+            <article class="report-card">
+              <a class="thumb" href="file:///C:/Users/Siyuan%20Ouyang/OneDrive/Art/3D/CodexWorkSpace/Projects/GraceSwat/agent_retopo/reports/phase_02_visual_compare_small_20000_adaptive70.html">
+                <img src="file:///C:/Users/Siyuan%20Ouyang/OneDrive/Art/3D/CodexWorkSpace/Projects/GraceSwat/agent_retopo/runs/visual_compare_small_20000_adaptive70_v2/diff/small_20000_adaptive70_diff_front.png" alt="report preview">
+              </a>
+              <div>
+                <div class="meta">phase_02_visual_compare_small_20000_adaptive70.html</div>
+                <h2><a href="file:///C:/Users/Siyuan%20Ouyang/OneDrive/Art/3D/CodexWorkSpace/Projects/GraceSwat/agent_retopo/reports/phase_02_visual_compare_small_20000_adaptive70.html">Phase 2 - Source Candidate Visual Difference QA</a></h2>
+                <div class="status">Accepted</div>
+                <p>The accepted QuadRemesher 20k/adaptive70 candidate was rendered against the high-density source from identical camera positions. Difference heatmaps show the largest changes at silhouette/open boundaries and localized folds, while the aggregate changed-pixel ratio remains below one percent across fixed QA views.</p>
+              </div>
+            </article>
+            
+
+            <article class="report-card">
+              <a class="thumb" href="file:///C:/Users/Siyuan%20Ouyang/OneDrive/Art/3D/CodexWorkSpace/Projects/GraceSwat/agent_retopo/reports/phase_05_uv_inventory_and_plan.html">
+                <img src="file:///C:/Users/Siyuan%20Ouyang/OneDrive/Art/3D/CodexWorkSpace/Projects/GraceSwat/agent_retopo/runs/uv_00_seam_overlay_small_v3/renders/uv_seam_overlay_front.png" alt="report preview">
+              </a>
+              <div>
+                <div class="meta">phase_05_uv_inventory_and_plan.html</div>
+                <h2><a href="file:///C:/Users/Siyuan%20Ouyang/OneDrive/Art/3D/CodexWorkSpace/Projects/GraceSwat/agent_retopo/reports/phase_05_uv_inventory_and_plan.html">Phase 5 - UV Inventory, Semantic Seam Plan, and Overlay</a></h2>
+                <div class="status">Needs Manual Guide</div>
+                <p>UV-0 confirms the test meshes have no existing UV maps or image-texture evidence. The agent now produces semantic UV route recommendations, candidate seam checkpoints, and isolated red/blue seam-guide overlays for human inspection before unwrap.</p>
+              </div>
+            </article>
+            
+
+            <article class="report-card">
+              <a class="thumb" href="file:///C:/Users/Siyuan%20Ouyang/OneDrive/Art/3D/CodexWorkSpace/Projects/GraceSwat/agent_retopo/reports/phase_06_uv_unwrap_baseline_small.html">
+                <img src="file:///C:/Users/Siyuan%20Ouyang/OneDrive/Art/3D/CodexWorkSpace/Projects/GraceSwat/agent_retopo/runs/uv_01_unwrap_baseline_small_v2/renders/uv_checker_front.png" alt="report preview">
+              </a>
+              <div>
+                <div class="meta">phase_06_uv_unwrap_baseline_small.html</div>
+                <h2><a href="file:///C:/Users/Siyuan%20Ouyang/OneDrive/Art/3D/CodexWorkSpace/Projects/GraceSwat/agent_retopo/reports/phase_06_uv_unwrap_baseline_small.html">Phase 6 - UV Baseline Unwrap QA</a></h2>
+                <div class="status">Needs Retry</div>
+                <p>A first executable UV unwrap baseline was rerun after isolating QA renders to the target candidate only. The unwrap completed, stayed inside 0-1 UV space, and rendered a checker material, but the isolated checker view still exposes poor island balance and non-semantic seam behavior around shoulder, torso, and sleeve transitions.</p>
+              </div>
+            </article>
+            
+
+            <article class="report-card">
+              <a class="thumb" href="file:///C:/Users/Siyuan%20Ouyang/OneDrive/Art/3D/CodexWorkSpace/Projects/GraceSwat/agent_retopo/reports/research_summary_2026-05-25.html">
+                <span>No preview</span>
+              </a>
+              <div>
+                <div class="meta">research_summary_2026-05-25.html</div>
+                <h2><a href="file:///C:/Users/Siyuan%20Ouyang/OneDrive/Art/3D/CodexWorkSpace/Projects/GraceSwat/agent_retopo/reports/research_summary_2026-05-25.html">Grace Agent Retopo 研究总报告</a></h2>
+                <div class="status">Unknown</div>
+                <p></p>
+              </div>
+            </article>
+            
+    </section>
+    <section>
+      <h2>Latest Experiments</h2>
+      <table>
+        <thead><tr><th>ID</th><th>Date</th><th>Experiment</th><th>Status</th><th>Key lesson</th></tr></thead>
+        <tbody><tr><td>020</td><td>2026-05-25</td><td>Add-on UV plan operator</td><td>Complete</td><td>UV inventory and semantic seam planning now have a sidebar button and operator smoke test.</td></tr>
+<tr><td>021</td><td>2026-05-25</td><td>Add-on UV overlay operator</td><td>Complete</td><td>Renderable seam-guide overlays now have shared module code, a script entry, and a sidebar button.</td></tr>
+<tr><td>022</td><td>2026-05-25</td><td>UV baseline unwrap small</td><td>Failed usefully</td><td>Boundary plus angle seams unwrap mechanically but checker QA rejects the result as non-semantic.</td></tr>
+<tr><td>023</td><td>2026-05-25</td><td>Render isolation and component probe</td><td>Complete</td><td>QA renders now isolate requested objects; connected components detect artifacts but not semantic cloth regions.</td></tr>
+<tr><td>024</td><td>2026-05-25</td><td>Tiny component cleanup</td><td>Complete</td><td>Removing 11 tiny artifact components cleans the candidate but slightly raises global pixel difference.</td></tr>
+<tr><td>025</td><td>2026-05-25</td><td>Boundary loop probe</td><td>Complete</td><td>Existing boundary loops are artifact loops; cleaned candidate has no true boundary loops for semantic UV seams.</td></tr>
+<tr><td>026</td><td>2026-05-25</td><td>Source boundary loop probe</td><td>Complete</td><td>Source `.081` keeps fragmented boundary-chain evidence that should be clustered before remeshing.</td></tr>
+<tr><td>027</td><td>2026-05-25</td><td>Report and plugin cleanup</td><td>Complete</td><td>Research report, install docs, status docs, dashboard links, and a clean add-on zip are now in place.</td></tr></tbody>
+      </table>
+    </section>
+    <section>
+      <h2>Key Artifacts</h2>
+      <ul><li><a href="file:///C:/Users/Siyuan%20Ouyang/OneDrive/Art/3D/CodexWorkSpace/Projects/GraceSwat/agent_retopo/runs/visual_compare_small_20000_adaptive70_v2/visual_compare_report.json">runs\visual_compare_small_20000_adaptive70_v2\visual_compare_report.json</a></li>
+<li><a href="file:///C:/Users/Siyuan%20Ouyang/OneDrive/Art/3D/CodexWorkSpace/Projects/GraceSwat/agent_retopo/runs/visual_compare_large_30000_adaptive60/visual_compare_report.json">runs\visual_compare_large_30000_adaptive60\visual_compare_report.json</a></li>
+<li><a href="file:///C:/Users/Siyuan%20Ouyang/OneDrive/Art/3D/CodexWorkSpace/Projects/GraceSwat/agent_retopo/runs/uv_00_seam_overlay_small_v2/uv_seam_overlay_report.json">runs\uv_00_seam_overlay_small_v2\uv_seam_overlay_report.json</a></li>
+<li><a href="file:///C:/Users/Siyuan%20Ouyang/OneDrive/Art/3D/CodexWorkSpace/Projects/GraceSwat/agent_retopo/runs/uv_00_inventory/uv_inventory.json">runs\uv_00_inventory\uv_inventory.json</a></li>
+<li><a href="file:///C:/Users/Siyuan%20Ouyang/OneDrive/Art/3D/CodexWorkSpace/Projects/GraceSwat/agent_retopo/runs/uv_00_inventory/uv_seam_plan.json">runs\uv_00_inventory\uv_seam_plan.json</a></li>
+<li><a href="file:///C:/Users/Siyuan%20Ouyang/OneDrive/Art/3D/CodexWorkSpace/Projects/GraceSwat/agent_retopo/docs/EXPERIMENT_LOG.md">docs\EXPERIMENT_LOG.md</a></li></ul>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,154 @@
+{
+  "created_at": "2026-05-25T13:03:36",
+  "source_object": "Merged_G9o.081",
+  "low_object": "Retopo_Merged_G9o.081_QRTEST",
+  "low_proxy_created": false,
+  "high_angle_deg": 35.0,
+  "low_angle_deg": 42.0,
+  "persistence_radius": 0.02258336361748484,
+  "persistence_radius_ratio": 0.017999999523162842,
+  "counts": {
+    "high_feature_points": 1364,
+    "low_feature_points": 387,
+    "persistent_points": 386,
+    "candidate_curves": 8
+  },
+  "filters": {
+    "min_curve_length": 0.015055576143826457,
+    "preview_curve_offset": 0.0075277880719132285
+  },
+  "feature_counts": {
+    "high": {
+      "angle": 1078,
+      "boundary": 169,
+      "nonmanifold": 117
+    },
+    "low": {
+      "angle": 183,
+      "boundary": 204,
+      "nonmanifold": 0
+    }
+  },
+  "curves": [
+    {
+      "name": "AGRT_CURVE_001_REMESH_GUIDE",
+      "role": "remesh_guide",
+      "closed_candidate": false,
+      "source_edge_count": 32,
+      "path_edge_count": 23,
+      "smoothed_points": 92,
+      "length": 0.099445,
+      "guide_head": "AGRT_GUIDE_HEAD_001"
+    },
+    {
+      "name": "AGRT_CURVE_002_REMESH_GUIDE",
+      "role": "remesh_guide",
+      "closed_candidate": false,
+      "source_edge_count": 18,
+      "path_edge_count": 8,
+      "smoothed_points": 32,
+      "length": 0.045534,
+      "guide_head": "AGRT_GUIDE_HEAD_002"
+    },
+    {
+      "name": "AGRT_CURVE_003_REMESH_GUIDE",
+      "role": "remesh_guide",
+      "closed_candidate": false,
+      "source_edge_count": 9,
+      "path_edge_count": 9,
+      "smoothed_points": 36,
+      "length": 0.044023,
+      "guide_head": "AGRT_GUIDE_HEAD_003"
+    },
+    {
+      "name": "AGRT_CURVE_004_REMESH_GUIDE",
+      "role": "remesh_guide",
+      "closed_candidate": false,
+      "source_edge_count": 11,
+      "path_edge_count": 11,
+      "smoothed_points": 44,
+      "length": 0.026864,
+      "guide_head": "AGRT_GUIDE_HEAD_004"
+    },
+    {
+      "name": "AGRT_CURVE_005_BOTH",
+      "role": "both",
+      "closed_candidate": true,
+      "source_edge_count": 24,
+      "path_edge_count": 24,
+      "smoothed_points": 96,
+      "length": 0.025657,
+      "guide_head": "AGRT_GUIDE_HEAD_005"
+    },
+    {
+      "name": "AGRT_CURVE_006_REMESH_GUIDE",
+      "role": "remesh_guide",
+      "closed_candidate": false,
+      "source_edge_count": 26,
+      "path_edge_count": 23,
+      "smoothed_points": 92,
+      "length": 0.02318,
+      "guide_head": "AGRT_GUIDE_HEAD_006"
+    },
+    {
+      "name": "AGRT_CURVE_007_BOTH",
+      "role": "both",
+      "closed_candidate": true,
+      "source_edge_count": 34,
+      "path_edge_count": 34,
+      "smoothed_points": 136,
+      "length": 0.021973,
+      "guide_head": "AGRT_GUIDE_HEAD_007"
+    },
+    {
+      "name": "AGRT_CURVE_008_REMESH_GUIDE",
+      "role": "remesh_guide",
+      "closed_candidate": false,
+      "source_edge_count": 12,
+      "path_edge_count": 12,
+      "smoothed_points": 48,
+      "length": 0.01924,
+      "guide_head": "AGRT_GUIDE_HEAD_008"
+    }
+  ],
+  "manual_checkpoint": {
+    "edit_objects": [
+      "AGRT_CURVE_001_REMESH_GUIDE",
+      "AGRT_CURVE_002_REMESH_GUIDE",
+      "AGRT_CURVE_003_REMESH_GUIDE",
+      "AGRT_CURVE_004_REMESH_GUIDE",
+      "AGRT_CURVE_005_BOTH",
+      "AGRT_CURVE_006_REMESH_GUIDE",
+      "AGRT_CURVE_007_BOTH",
+      "AGRT_CURVE_008_REMESH_GUIDE"
+    ],
+    "guide_heads": [
+      "AGRT_GUIDE_HEAD_001",
+      "AGRT_GUIDE_HEAD_002",
+      "AGRT_GUIDE_HEAD_003",
+      "AGRT_GUIDE_HEAD_004",
+      "AGRT_GUIDE_HEAD_005",
+      "AGRT_GUIDE_HEAD_006",
+      "AGRT_GUIDE_HEAD_007",
+      "AGRT_GUIDE_HEAD_008"
+    ],
+    "roles": [
+      "remesh_guide",
+      "uv_seam",
+      "both",
+      "reject"
+    ],
+    "next_actions": [
+      "Move a guide head when the next growth direction is wrong.",
+      "Change agrt_curve_role on each curve to remesh_guide, uv_seam, both, or reject.",
+      "Keep persistent green points as the accepted large-structure field; ignore isolated high-frequency red chatter.",
+      "Use accepted curves as QuadRemesher material/normal guides and later as UV seam candidates."
+    ]
+  },
+  "renders": {
+    "front": "C:\\Users\\Siyuan Ouyang\\OneDrive\\Art\\3D\\CodexWorkSpace\\Projects\\GraceSwat\\agent_retopo\\runs\\feature_curve_lab_qr20k_v2\\20260525_130328\\renders\\feature_curve_lab_front.png",
+    "side": "C:\\Users\\Siyuan Ouyang\\OneDrive\\Art\\3D\\CodexWorkSpace\\Projects\\GraceSwat\\agent_retopo\\runs\\feature_curve_lab_qr20k_v2\\20260525_130328\\renders\\feature_curve_lab_side.png",
+    "top": "C:\\Users\\Siyuan Ouyang\\OneDrive\\Art\\3D\\CodexWorkSpace\\Projects\\GraceSwat\\agent_retopo\\runs\\feature_curve_lab_qr20k_v2\\20260525_130328\\renders\\feature_curve_lab_top.png",
+    "three_quarter": "C:\\Users\\Siyuan Ouyang\\OneDrive\\Art\\3D\\CodexWorkSpace\\Projects\\GraceSwat\\agent_retopo\\runs\\feature_curve_lab_qr20k_v2\\20260525_130328\\renders\\feature_curve_lab_three_quarter.png"
+  }
+}

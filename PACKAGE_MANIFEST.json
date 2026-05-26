@@ -1,0 +1,35 @@
+{
+  "package": "Grace Agent Retopo / AgentTopo minimal move package",
+  "created_date": "2026-05-25",
+  "root": "C:\\Users\\Siyuan Ouyang\\OneDrive\\Art\\3D\\CodexWorkSpace\\AgentTopo",
+  "purpose": [
+    "Install and run the Grace Agent Retopo Blender add-on.",
+    "Continue development from a compact source and documentation set.",
+    "Keep blend scenes outside the plugin source tree under the workspace-level BlendFiles folder."
+  ],
+  "included": {
+    "addon/grace_agent_retopo": "Blender add-on source.",
+    "dist": "Installable add-on zip generated from the local package source.",
+    "scripts": "Development, validation, QA, LOD, and packaging scripts.",
+    "docs": "Development documents and lightweight experiment records.",
+    "reports": "Key HTML reports.",
+    "configs": "Project config JSON.",
+    "examples/feature_curve_lab": "Supporting HTML/assets. The from-zero practice blend now lives outside the repo under ../BlendFiles/AgentTopo/.",
+    "START_HERE.html": "Chinese first-entry guide.",
+    "DEVELOPMENT_HANDOFF.html": "Chinese development handoff.",
+    "PACKAGE_MANIFEST.html": "Human-readable package manifest."
+  },
+  "excluded_on_purpose": {
+    "lod_work": "Large historical LOD outputs and QA images.",
+    "runs": "Historical experiment output blends and JSON.",
+    "tmp": "Temporary smoke-test outputs.",
+    "large_result_blends": "1GB-level result assets are not required for plugin operation.",
+    "quadremesher_binary": "External commercial Blender add-on, must be installed separately."
+  },
+  "minimum_restore_steps": [
+    "Install Blender 5.1 or later.",
+    "Install and authorize QuadRemesher separately if QR execution is needed.",
+    "Install dist/grace_agent_retopo_*.zip in Blender.",
+    "Open ../BlendFiles/AgentTopo/GraceRetopo_从零开始练习.blend and use View3D > Sidebar > Grace Retopo."
+  ]
+}

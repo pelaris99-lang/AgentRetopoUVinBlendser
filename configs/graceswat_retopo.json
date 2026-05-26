@@ -1,0 +1,18 @@
+{
+  "project": "GraceSwat",
+  "blender_executable": "C:/SiyuanApps/Art/blender.exe",
+  "retopo_test_blend": "C:/Users/Siyuan Ouyang/OneDrive/Art/3D/Blender/ProJect/GraceSwat/Retopotest/GraceSwat_MetaHuman_RetopoTest.blend",
+  "dense_obj": "C:/Users/Siyuan Ouyang/OneDrive/Art/3D/Blender/ProJect/GraceSwat/Input/GraceSwatZBBody.obj",
+  "plugin_library": "C:/Users/Siyuan Ouyang/OneDrive/SoftWare/BlenderPlugin",
+  "workspace_project": "C:/Users/Siyuan Ouyang/OneDrive/Art/3D/CodexWorkSpace/Projects/GraceSwat/agent_retopo",
+  "default_quality": "draft",
+  "qa_views": ["front", "side", "top", "three_quarter"],
+  "strategy": {
+    "baseline": "quadriflow",
+    "optional_external": ["qremesher.remesh"],
+    "preserve_source": true,
+    "add_shrinkwrap_after_remesh": true,
+    "render_after_each_candidate": true
+  }
+}
+

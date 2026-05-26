@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phase 6 - UV Baseline Unwrap QA - Grace Agent Retopo 验收报告</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --panel: #ffffff;
+      --ink: #162033;
+      --muted: #5d6778;
+      --line: #d9deea;
+      --accent: #2364aa;
+      --ok: #1f8a5b;
+      --warn: #ad6b00;
+      --bad: #b42318;
+      --chip: #edf2f9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 14px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    }
+    header {
+      padding: 28px 36px;
+      background: #111827;
+      color: #fff;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    header p { margin: 0; color: #cbd5e1; }
+    main {
+      max-width: 1180px;
+      margin: 24px auto 56px;
+      padding: 0 24px;
+    }
+    section {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px;
+      margin: 18px 0;
+      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 15px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      background: #fbfcff;
+    }
+    .label {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+    .value {
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .chip {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--chip);
+      color: var(--ink);
+      margin: 0 6px 6px 0;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .status-accepted { color: var(--ok); }
+    .status-warning { color: var(--warn); }
+    .status-rejected { color: var(--bad); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 9px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    figure {
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0f172a;
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      background: #111827;
+    }
+    figcaption {
+      padding: 8px 10px;
+      color: #dbe4f0;
+      font-size: 12px;
+    }
+    .note {
+      border-left: 4px solid var(--accent);
+      padding: 10px 12px;
+      background: #eef5ff;
+      color: #24364f;
+      border-radius: 4px;
+    }
+    .qa-pass { color: var(--ok); font-weight: 700; }
+    .qa-warn { color: var(--warn); font-weight: 700; }
+    .qa-fail { color: var(--bad); font-weight: 700; }
+    code {
+      background: #edf2f7;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    @media (max-width: 900px) {
+      .grid, .grid.two { grid-template-columns: 1fr; }
+      header { padding: 22px; }
+      main { padding: 0 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Phase 6 - UV Baseline Unwrap QA</h1>
+    <p>Grace Agent Retopo 阶段验收报告 · 2026-05-25T03:51:00 · 生成批次 phase_06_uv_unwrap_baseline_small</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>验收结论</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="label">阶段状态</div>
+          <div class="value status-warning">Needs Retry</div>
+        </div>
+        <div class="card">
+          <div class="label">主对象</div>
+          <div class="value">Retopo_Merged_G9o.081</div>
+        </div>
+        <div class="card">
+          <div class="label">主路线</div>
+          <div class="value">baseline_angle_boundary_unwrap</div>
+        </div>
+        <div class="card">
+          <div class="label">下一动作</div>
+          <div class="value">Replace blind angle seams with semantic hidden-side and panel-boundary seam selection</div>
+        </div>
+      </div>
+      <p class="note">A first executable UV unwrap baseline was rerun after isolating QA renders to the target candidate only. The unwrap completed, stayed inside 0-1 UV space, and rendered a checker material, but the isolated checker view still exposes poor island balance and non-semantic seam behavior around shoulder, torso, and sleeve transitions.</p>
+    </section>
+
+    <section>
+      <h2>本阶段交付物</h2>
+      <p>本阶段产物包含报告模板、生成脚本、现有实验证据汇总和下一阶段入口。</p>
+      <div><span class="chip">uv_unwrap_report</span><span class="chip">checker_renders</span><span class="chip">uv_candidate_blend</span><span class="chip">html_acceptance_report</span></div>
+    </section>
+
+    <section>
+      <h2>路线判断</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>证据</th>
+            <th>结果</th>
+            <th>置信度/备注</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>无路线数据</td><td>未提供</td><td>需要 probe 或 dry-run JSON</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>指标 QA</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>检查项</th>
+            <th>结果</th>
+            <th>阈值/解释</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>无指标数据</td><td>未提供</td><td>需要 retopo/probe JSON</td><td><span class="qa-warn">WARN</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>多视角目视检查</h2>
+      <div class="grid">
+        <figure>
+          <img src="file:///C:/Users/Siyuan%20Ouyang/OneDrive/Art/3D/CodexWorkSpace/Projects/GraceSwat/agent_retopo/runs/uv_01_unwrap_baseline_small_v2/renders/uv_checker_front.png" alt="Front view">
+          <figcaption>Front · 检查正面轮廓、开口和显著形体。</figcaption>
+        </figure>
+        <figure>
+          <img src="file:///C:/Users/Siyuan%20Ouyang/OneDrive/Art/3D/CodexWorkSpace/Projects/GraceSwat/agent_retopo/runs/uv_01_unwrap_baseline_small_v2/renders/uv_checker_side.png" alt="Side view">
+          <figcaption>Side · 检查厚度、袖管/身体深度和投影偏差。</figcaption>
+        </figure>
+        <figure>
+          <img src="file:///C:/Users/Siyuan%20Ouyang/OneDrive/Art/3D/CodexWorkSpace/Projects/GraceSwat/agent_retopo/runs/uv_01_unwrap_baseline_small_v2/renders/uv_checker_top.png" alt="Top view">
+          <figcaption>Top · 检查顶部边界、左右结构和重叠风险。</figcaption>
+        </figure>
+        <figure>
+          <img src="file:///C:/Users/Siyuan%20Ouyang/OneDrive/Art/3D/CodexWorkSpace/Projects/GraceSwat/agent_retopo/runs/uv_01_unwrap_baseline_small_v2/renders/uv_checker_three_quarter.png" alt="Three quarter view">
+          <figcaption>Three-quarter · 检查综合形体、褶皱和视觉可接受度。</figcaption>
+        </figure>
+      </div>
+      <h3>Agent 目视判断</h3>
+      <p>The isolated baseline unwrap is mechanically successful but visually rejected. Checker behavior is uneven: some regions are nearly blank or stretched while shoulder/torso transitions show abrupt island behavior. Next pass should use hidden-side tube seams, panel/cuff/collar boundaries, and manual guide confirmation before unwrap.</p>
+    </section>
+
+    <section>
+      <h2>拓扑/UV 细节</h2>
+      <div class="grid two">
+        <div class="card">
+          <h3>拓扑</h3>
+          <table>
+            <tbody>
+              <tr><td>拓扑数据</td><td>未提供</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h3>UV</h3>
+          <table>
+            <tbody>
+              <tr><td>Merged_G9o.081</td><td>UV maps: 0</td></tr>
+<tr><td>Merged_G9o.081 route</td><td>tube_cylindrical_strip_unwrap, cloth_panel_island_unwrap, thin_shell_outer_inner_sidewall_unwrap</td></tr>
+<tr><td>Merged_G9o.086</td><td>UV maps: 0</td></tr>
+<tr><td>Merged_G9o.086 route</td><td>template_uv_transfer_or_hidden_back_body_seams</td></tr>
+<tr><td>Merged_G9o.081 seam candidates</td><td>tube_hidden_side_longitudinal_seam, cloth_panel_boundary_seams, tube_end_loop_islands, thin_shell_sidewall_seams, fold_density_not_seam</td></tr>
+<tr><td>Merged_G9o.081 checkpoints</td><td>Confirm hidden-side seam for each tube/sleeve. | Confirm panel boundaries before unwrap. | Check that thin surfaces do not unwrap as fused layers.</td></tr>
+<tr><td>Merged_G9o.086 seam candidates</td><td>body_template_or_hidden_back_seams</td></tr>
+<tr><td>Merged_G9o.086 checkpoints</td><td>Confirm whether a compatible body template exists.</td></tr>
+<tr><td>Retopo_Merged_G9o.081_QRTEST unwrap result</td><td>FINISHED</td></tr>
+<tr><td>baseline unwrap seams</td><td>{&quot;boundary_seams&quot;: 204, &quot;angle_seams&quot;: 91, &quot;total_seams&quot;: 295}</td></tr>
+<tr><td>baseline UV bounds</td><td>[0.000381, 0.000381, 0.833276, 0.999619]</td></tr>
+<tr><td>baseline UV outside 0-1</td><td>0.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>风险和遗留问题</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>风险</th>
+            <th>影响</th>
+            <th>处理方案</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>暂无高风险</td><td>当前阶段证据足够</td><td>进入下一阶段</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>下一阶段计划</h2>
+      <p>Replace blind angle seams with semantic hidden-side and panel-boundary seam selection</p>
+    </section>
+  </main>
+</body>
+</html>

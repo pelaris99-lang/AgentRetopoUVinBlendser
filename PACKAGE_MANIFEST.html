@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>AgentTopo 搬家包清单</title>
+  <style>
+    body{font-family:"Microsoft YaHei",Arial,sans-serif;margin:0;background:#f7f8fa;color:#20242a;line-height:1.6}
+    header{background:#18212f;color:white;padding:28px 36px}
+    main{max-width:980px;margin:0 auto;padding:26px 32px 44px}
+    h1{margin:0;font-size:27px}
+    h2{margin-top:28px;border-bottom:1px solid #d8dee6;padding-bottom:6px}
+    code{font-family:Consolas,monospace;background:#e9edf2;padding:2px 5px;border-radius:4px}
+    table{width:100%;border-collapse:collapse;background:white;border:1px solid #d8dee6}
+    th,td{padding:9px 11px;border-bottom:1px solid #e5e9ef;text-align:left;vertical-align:top}
+    th{background:#eef2f6}
+    .card{background:#fff;border:1px solid #d8dee6;border-radius:7px;padding:16px 18px;margin:14px 0}
+  </style>
+</head>
+<body>
+<header>
+  <h1>AgentTopo 搬家包清单</h1>
+  <div>原则：能运行、能继续开发、不过度携带历史垃圾。</div>
+</header>
+<main>
+  <h2>已包含</h2>
+  <table>
+    <thead><tr><th>路径</th><th>用途</th></tr></thead>
+    <tbody>
+      <tr><td><code>addon\grace_agent_retopo</code></td><td>Blender 插件源码，不含 <code>__pycache__</code> 和 <code>.pyc</code>。</td></tr>
+      <tr><td><code>dist\grace_agent_retopo_*.zip</code></td><td>从本包源码重新生成的 Blender 安装包。</td></tr>
+      <tr><td><code>scripts</code></td><td>头less 验证、报告、LOD 批处理、整理结果 blend、打包脚本。</td></tr>
+      <tr><td><code>docs</code></td><td>轻量开发文档、路线、实验索引和关键实验记录。</td></tr>
+      <tr><td><code>reports</code></td><td>关键阶段中文 HTML 报告。</td></tr>
+      <tr><td><code>configs</code></td><td>当前配置 JSON。</td></tr>
+      <tr><td><code>examples\feature_curve_lab</code></td><td>中文使用 HTML 和少量示例资产；从零练习 blend 已移到 <code>..\BlendFiles\AgentTopo</code>。</td></tr>
+      <tr><td><code>START_HERE.html</code></td><td>搬家后第一入口。</td></tr>
+      <tr><td><code>DEVELOPMENT_HANDOFF.html</code></td><td>下一位开发者要知道的状态和下一步。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>刻意排除</h2>
+  <div class="card">
+    <p><code>lod_work</code>、<code>runs</code>、<code>tmp</code>：大量历史运行产物、渲染图、临时 blend，不进包。</p>
+    <p>1GB 级整理版 LOD blend：不进包。它是结果资产，不是插件继续运转的必要条件。</p>
+    <p>所有 <code>.blend</code>：不进插件工程包，统一放到工作区根目录 <code>BlendFiles</code>。</p>
+    <p>QuadRemesher 本体：不进包。它是外部商业插件，需要目标 Blender 环境自行安装。</p>
+  </div>
+
+  <h2>搬家后最小恢复</h2>
+  <ol>
+    <li>安装 Blender 5.1 或更高。</li>
+    <li>如果要执行 QR，先安装并授权 QuadRemesher。</li>
+    <li>在 Blender 安装 <code>dist\grace_agent_retopo_*.zip</code>。</li>
+    <li>打开 <code>..\BlendFiles\AgentTopo\GraceRetopo_从零开始练习.blend</code> 测 Grace Retopo 面板。</li>
+  </ol>
+</main>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>Grace Retopo LOD / QuadRemesher 监督式入口</title>
+  <style>
+    body { margin: 0; background: #101418; color: #edf3f7; font-family: "Segoe UI", "Microsoft YaHei", Arial, sans-serif; }
+    main { max-width: 1180px; margin: 0 auto; padding: 28px; }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    h2 { margin-top: 28px; font-size: 18px; }
+    p, li { color: #b7c4cf; line-height: 1.7; }
+    code { color: #d8ecff; background: #1c2730; padding: 2px 5px; border-radius: 4px; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 14px; }
+    th, td { border: 1px solid #35424d; padding: 9px; vertical-align: top; overflow-wrap: anywhere; }
+    th { background: #202a33; color: #f4f8fb; }
+    a { color: #8fd4ff; }
+    .ok { color: #a5f3c2; }
+    .warn { color: #ffd38a; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Grace Retopo LOD / QuadRemesher 监督式入口</h1>
+  <p>本页记录 2026-05-25 的新增功能和真实模型试跑结果。目标不是让插件盲跑整套角色，而是把密度扫描、LOD 目标、单部件 QR、前后 QA 都放回 <code>Grace Retopo</code> 面板，作为可监督的入口手柄。</p>
+
+  <h2>插件新增区块</h2>
+  <table>
+    <thead><tr><th>位置</th><th>按钮/设置</th><th>作用</th></tr></thead>
+    <tbody>
+      <tr><td><code>View3D > Sidebar > Grace Retopo</code></td><td><code>LOD / QR 批处理入口</code></td><td>新增 LOD 工作区，不需要切到 QuadRemesher 插件面板。</td></tr>
+      <tr><td>LOD 扫描</td><td><code>扫描 LOD 密度</code></td><td>扫描选中部件或全场景网格，输出中文 HTML/JSON，并把 <code>agrt_lod_target_lod*</code> 写入对象自定义属性。</td></tr>
+      <tr><td>单部件执行</td><td><code>当前 LOD 档</code>、<code>手动目标面数</code>、<code>执行当前部件 LOD</code></td><td>只对当前聚焦部件跑一个 LOD 档。失败会停手，写出报告，不继续污染下一件。</td></tr>
+      <tr><td>修改器保护</td><td><code>materialize_evaluated_mesh_for_modifiers</code></td><td>如果源对象带 Bevel/Subdivision 等修改器，执行前先实体化评估网格，避免 QR 吃到未细分的基网格。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>真实 GraceSwat 试跑</h2>
+  <p>工作副本：<code>lod_work/source_copy/GraceSwat_MetaHuman_ARP_BUps_lod_work_20260525.blend</code></p>
+  <p>密度扫描：<a href="../lod_work/runs/density_scan_20260525_01/lod_density_scan.html">lod_density_scan.html</a>，共 309 个 mesh，总面数 15,159,704，总顶点 14,949,401。</p>
+  <p>LOD 试跑结果：<a href="../lod_work/runs/lod_pilot_20260525_02/lod_quadremesher_pilot_report_bright.html">亮版 QA HTML</a>，结果 blend：<code>lod_work/runs/lod_pilot_20260525_02/GraceSwat_LOD_Pilot_Result.blend</code></p>
+
+  <table>
+    <thead><tr><th>部件</th><th>源面数</th><th>LOD 结果</th><th>人工判断</th></tr></thead>
+    <tbody>
+      <tr><td><code>Merged_G9o.081</code><br />大片服装/布料外壳</td><td>727,702</td><td>LOD1 105,661；LOD2 56,625；LOD3 31,092；LOD4 18,230</td><td class="ok">轮廓稳定，LOD4 未炸面，可继续人工局部检查边缘和连接处。</td></tr>
+      <tr><td><code>Merged_G9o.080</code><br />防弹衣主体</td><td>518,784</td><td>LOD1 91,481；LOD2 49,292；LOD3 27,048；LOD4 15,993</td><td class="ok">大形保留，适合作为硬表面 LOD 链第一批样本。</td></tr>
+      <tr><td><code>Merged_G9o.109</code><br />小型硬表面快拔件</td><td>401,504</td><td>LOD1 78,532；LOD2 48,313；LOD3 30,774；LOD4 20,238</td><td class="ok">槽孔形体仍可见，但细节件 LOD4 仍偏密，后面可以针对小件压更狠。</td></tr>
+      <tr><td><code>Merged_G9o.148</code><br />背包主体</td><td>251,520</td><td>LOD1 未返回结果</td><td class="warn">按监督流程停手，没有继续乱跑。这个部件需要先清理或拆分后再试。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>插件内烟测</h2>
+  <p>已用一个新建立方体加 Bevel 与 Subdivision 修改器测试插件入口：源评估网格 7,776 面，<code>LOD4</code> 手动目标 300，QuadRemesher 返回 912 个四边面，并生成前后多角度 QA。</p>
+  <p>烟测报告：<a href="../lod_work/runs/plugin_lod_qr_smoke_20260525_01/20260525_173706/lod_single_part_qa.html">lod_single_part_qa.html</a></p>
+
+  <h2>当前边界</h2>
+  <p>这一版已经能作为可监督 LOD 入口使用，但还没有把“整套角色的四档 LOD 队列”做成一键批处理。原因是用户明确要求每个小东西都聚焦、多角度目视、必要时停手；因此当前实现优先保证单部件可控和失败即停。</p>
+</main>
+</body>
+</html>

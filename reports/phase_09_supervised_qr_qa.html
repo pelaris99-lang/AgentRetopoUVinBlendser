@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Grace Retopo 监督式 QR QA</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101418;
+      --panel: #182027;
+      --panel2: #202a33;
+      --text: #edf3f7;
+      --muted: #aab7c2;
+      --line: #35424d;
+      --accent: #ffd24a;
+      --ok: #60e68b;
+      --warn: #ffae42;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
+      line-height: 1.55;
+    }
+    main { max-width: 1440px; margin: 0 auto; padding: 28px; }
+    h1 { margin: 0 0 6px; font-size: 30px; }
+    h2 { margin: 0 0 12px; font-size: 21px; }
+    p { margin: 0 0 10px; color: var(--muted); }
+    code { padding: 2px 6px; border: 1px solid var(--line); border-radius: 5px; background: #26313a; color: var(--text); }
+    .panel { margin-top: 16px; padding: 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .metric { padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel2); }
+    .metric b { display: block; font-size: 22px; color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    th, td { border: 1px solid var(--line); padding: 10px; vertical-align: top; color: var(--muted); }
+    th { background: var(--panel2); color: var(--text); width: 88px; }
+    td strong { display: block; color: var(--text); margin-bottom: 8px; }
+    img { width: 100%; display: block; border-radius: 6px; border: 1px solid var(--line); background: #0c0f12; }
+    .curve-table th { width: auto; }
+    .ok { color: var(--ok); font-weight: 700; }
+    .warn { color: var(--warn); font-weight: 700; }
+    @media (max-width: 900px) {
+      .metrics { grid-template-columns: 1fr 1fr; }
+      table { table-layout: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Grace Retopo 监督式 QR QA</h1>
+    <p>这份报告从 <code>GraceRetopo_从零开始练习.blend</code> 后台跑完整流程生成：采样点云、生成候选线、找到引导头、Pin 橙色头、增长一段、结束当前线、标记用途、执行 QR。</p>
+    <section class="panel">
+      <h2>流程状态</h2>
+      <div class="metrics">
+        <div class="metric"><span>源网格</span><b>高模源网格_Merged_G9o.081</b></div>
+        <div class="metric"><span>候选线数</span><b>8</b></div>
+        <div class="metric"><span>QR 结果</span><b>AGRT_QR_RESULT_高模源网格_Merged_G9o.081</b></div>
+        <div class="metric"><span>表面路径标记边</span><b>544</b></div>
+      </div>
+      <p class="ok">引导线投射方法：<code>surface_adjacency_path</code></p>
+      <p>运行目录：<code>C:\Users\Siyuan Ouyang\OneDrive\Art\3D\CodexWorkSpace\Projects\GraceSwat\agent_retopo\runs\supervised_workflow_qa\20260525_153328</code></p>
+    </section>
+    <section class="panel">
+      <h2>前后并排视图</h2>
+      <table>
+        <tbody>
+          <tr><th>三分之四</th><td><strong>源高模</strong><img src="../runs/supervised_workflow_qa/20260525_153328/qa_renders/source/source_high_three_quarter.png" alt="源高模 three_quarter" /></td><td><strong>QR 结果</strong><img src="../runs/supervised_workflow_qa/20260525_153328/qa_renders/result/qr_result_three_quarter.png" alt="QR 结果 three_quarter" /></td><td><strong>引导线覆盖</strong><img src="../runs/supervised_workflow_qa/20260525_153328/qa_renders/guides/guide_overlay_three_quarter.png" alt="引导线覆盖 three_quarter" /></td><td><strong>源 + QR + 引导</strong><img src="../runs/supervised_workflow_qa/20260525_153328/qa_renders/combined/combined_three_quarter.png" alt="源 + QR + 引导 three_quarter" /></td></tr><tr><th>正面</th><td><strong>源高模</strong><img src="../runs/supervised_workflow_qa/20260525_153328/qa_renders/source/source_high_front.png" alt="源高模 front" /></td><td><strong>QR 结果</strong><img src="../runs/supervised_workflow_qa/20260525_153328/qa_renders/result/qr_result_front.png" alt="QR 结果 front" /></td><td><strong>引导线覆盖</strong><img src="../runs/supervised_workflow_qa/20260525_153328/qa_renders/guides/guide_overlay_front.png" alt="引导线覆盖 front" /></td><td><strong>源 + QR + 引导</strong><img src="../runs/supervised_workflow_qa/20260525_153328/qa_renders/combined/combined_front.png" alt="源 + QR + 引导 front" /></td></tr><tr><th>侧面</th><td><strong>源高模</strong><img src="../runs/supervised_workflow_qa/20260525_153328/qa_renders/source/source_high_side.png" alt="源高模 side" /></td><td><strong>QR 结果</strong><img src="../runs/supervised_workflow_qa/20260525_153328/qa_renders/result/qr_result_side.png" alt="QR 结果 side" /></td><td><strong>引导线覆盖</strong><img src="../runs/supervised_workflow_qa/20260525_153328/qa_renders/guides/guide_overlay_side.png" alt="引导线覆盖 side" /></td><td><strong>源 + QR + 引导</strong><img src="../runs/supervised_workflow_qa/20260525_153328/qa_renders/combined/combined_side.png" alt="源 + QR + 引导 side" /></td></tr><tr><th>顶面</th><td><strong>源高模</strong><img src="../runs/supervised_workflow_qa/20260525_153328/qa_renders/source/source_high_top.png" alt="源高模 top" /></td><td><strong>QR 结果</strong><img src="../runs/supervised_workflow_qa/20260525_153328/qa_renders/result/qr_result_top.png" alt="QR 结果 top" /></td><td><strong>引导线覆盖</strong><img src="../runs/supervised_workflow_qa/20260525_153328/qa_renders/guides/guide_overlay_top.png" alt="引导线覆盖 top" /></td><td><strong>源 + QR + 引导</strong><img src="../runs/supervised_workflow_qa/20260525_153328/qa_renders/combined/combined_top.png" alt="源 + QR + 引导 top" /></td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="panel">
+      <h2>引导线投射证据</h2>
+      <table class="curve-table">
+        <thead><tr><th>曲线</th><th>用途</th><th>方法</th><th>表面路径边</th><th>Fallback 边</th><th>最终标记边</th></tr></thead>
+        <tbody><tr><td>AGRT_CURVE_001_REMESH_GUIDE</td><td>重拓扑 + UV</td><td>surface_adjacency_path</td><td>214</td><td>0</td><td>214</td></tr>
+<tr><td>AGRT_CURVE_002_REMESH_GUIDE</td><td>重拓扑引导</td><td>surface_adjacency_path</td><td>93</td><td>0</td><td>93</td></tr>
+<tr><td>AGRT_CURVE_003_REMESH_GUIDE</td><td>重拓扑引导</td><td>surface_adjacency_path</td><td>80</td><td>0</td><td>80</td></tr>
+<tr><td>AGRT_CURVE_004_REMESH_GUIDE</td><td>重拓扑引导</td><td>surface_adjacency_path</td><td>45</td><td>0</td><td>45</td></tr>
+<tr><td>AGRT_CURVE_005_BOTH</td><td>重拓扑 + UV</td><td>surface_adjacency_path</td><td>44</td><td>0</td><td>44</td></tr>
+<tr><td>AGRT_CURVE_006_REMESH_GUIDE</td><td>重拓扑引导</td><td>surface_adjacency_path</td><td>34</td><td>0</td><td>34</td></tr>
+<tr><td>AGRT_CURVE_007_BOTH</td><td>重拓扑 + UV</td><td>surface_adjacency_path</td><td>24</td><td>0</td><td>24</td></tr>
+<tr><td>AGRT_CURVE_008_REMESH_GUIDE</td><td>重拓扑引导</td><td>surface_adjacency_path</td><td>33</td><td>0</td><td>33</td></tr></tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

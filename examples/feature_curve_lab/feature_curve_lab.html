@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Grace Agent Retopo - 特征曲线实验室</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111316;
+      --panel: #1b1f24;
+      --panel-2: #242a31;
+      --text: #eef2f5;
+      --muted: #a8b2bd;
+      --line: #38414b;
+      --yellow: #ffd84a;
+      --green: #56f080;
+      --red: #ff4b74;
+      --blue: #46a0ff;
+      --orange: #ffad45;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
+      line-height: 1.55;
+    }
+    header, main { max-width: 1320px; margin: 0 auto; padding: 28px; }
+    header { padding-bottom: 12px; }
+    h1 { margin: 0 0 10px; font-size: 30px; font-weight: 720; letter-spacing: 0; }
+    h2 { margin: 0 0 14px; font-size: 19px; letter-spacing: 0; }
+    p { margin: 0 0 12px; color: var(--muted); }
+    a { color: #8fd2ff; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+    }
+    .metric {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      min-height: 108px;
+    }
+    .metric strong { display: block; font-size: 28px; color: var(--text); }
+    .metric span { color: var(--muted); font-size: 13px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .tag {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 10px;
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .tag::before {
+      content: "";
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin-right: 7px;
+      border-radius: 50%;
+      vertical-align: -1px;
+      background: var(--muted);
+    }
+    .red::before { background: var(--red); }
+    .blue::before { background: var(--blue); }
+    .green::before { background: var(--green); }
+    .yellow::before { background: var(--yellow); }
+    .orange::before { background: var(--orange); }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    figure {
+      margin: 0;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    figcaption { padding: 12px 14px; color: var(--muted); font-size: 14px; }
+    img { display: block; width: 100%; height: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { color: var(--text); background: var(--panel-2); }
+    td { color: var(--muted); }
+    .files {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .file-link {
+      display: block;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel-2);
+      text-decoration: none;
+    }
+    @media (max-width: 900px) {
+      .grid, .gallery, .files { grid-template-columns: 1fr; }
+      header, main { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>特征曲线实验室 - 多尺度点云引导线原型</h1>
+    <p>这次测试把原高模当作高频场，把 QuadRemesher 20k 结果当作低频场：低频决定哪些结构值得保留，高频负责把候选点吸回更准确的位置。</p>
+    <div class="legend">
+      <span class="tag red">高频锐变点</span>
+      <span class="tag blue">低频锐变点</span>
+      <span class="tag green">持久特征点</span>
+      <span class="tag yellow">候选曲线</span>
+      <span class="tag orange">人工引导头</span>
+    </div>
+  </header>
+  <main>
+    <section class="grid">
+      <div class="metric"><strong>1364</strong><span>高频特征点：原高模 35 度锐变、边界、非流形候选。</span></div>
+      <div class="metric"><strong>387</strong><span>低频特征点：QuadRemesher 20k 结果 42 度锐变与边界。</span></div>
+      <div class="metric"><strong>386</strong><span>持久点：低频结构在高频点云附近找到对应位置。</span></div>
+      <div class="metric"><strong>8</strong><span>候选曲线：按空间长度过滤后留下可人工接管的线段。</span></div>
+    </section>
+
+    <section class="panel" style="margin-top: 16px;">
+      <h2>当前判断</h2>
+      <p>这个思路是对的：它已经明显过滤掉很多纯高频碎点，并把袖口、开口边界这类大结构聚成可见候选曲线。它还没有完成真正的“用户带着引导头沿点云闭合一条曲线”的完整交互循环，所以现在应定位为监督式引导线原型，而不是最终自动拓扑。</p>
+      <p>现在已经有第一版增长按钮：选中一条 <code>AGRT_CURVE_*</code> 和它的 <code>AGRT_GUIDE_HEAD_*</code>，运行 <code>增长一段引导线</code>，插件会沿持久点云增长一小段，然后把状态设回 <code>needs_review</code> 等用户检查。曲线的 <code>agrt_curve_role</code> 属性可改为 <code>remesh_guide</code>、<code>uv_seam</code>、<code>both</code> 或 <code>reject</code>。</p>
+    </section>
+
+    <section style="margin-top: 16px;">
+      <div class="gallery">
+        <figure>
+          <img src="assets/feature_curve_lab_three_quarter.png" alt="three quarter feature curve lab preview" />
+          <figcaption>三分之四视图：持久点和候选曲线集中在开口与袖口结构上。</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/feature_curve_lab_front.png" alt="front feature curve lab preview" />
+          <figcaption>正视图：可检查左右两侧开口线是否连续、是否过度贴近局部噪声。</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/feature_curve_lab_side.png" alt="side feature curve lab preview" />
+          <figcaption>侧视图：用于检查引导头是否停在合理的下一段增长位置。</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/feature_curve_lab_top.png" alt="top feature curve lab preview" />
+          <figcaption>顶视图：用于判断曲线是否围绕开口而不是穿过主体表面。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top: 16px;">
+      <h2>增长段实验</h2>
+      <p>第一次增长测试选择 <code>AGRT_CURVE_001_REMESH_GUIDE</code> 和 <code>AGRT_GUIDE_HEAD_001</code>，追加了 4 个点，置信度 0.640639。增长后没有继续自动跑，而是停在 <code>needs_review</code>，这就是后续人机监督循环的基本节奏。</p>
+      <div class="gallery">
+        <figure>
+          <img src="growth/renders/guide_segment_growth_three_quarter.png" alt="guide segment growth preview" />
+          <figcaption>增长后预览：新增段仍在衣服开口候选区域附近，没有跳到其他网格。</figcaption>
+        </figure>
+        <figure>
+          <img src="growth/renders/guide_segment_growth_top.png" alt="guide segment growth top preview" />
+          <figcaption>顶视图：用于判断下一次是否应该移动引导头再继续。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top: 16px;">
+      <h2>候选曲线清单</h2>
+      <table>
+        <thead>
+          <tr><th>曲线</th><th>默认角色</th><th>闭合候选</th><th>路径长度</th><th>人工动作</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>AGRT_CURVE_001_REMESH_GUIDE</td><td>remesh_guide</td><td>否</td><td>0.099445</td><td>检查是否应延长为开口/袖口 guide。</td></tr>
+          <tr><td>AGRT_CURVE_002_REMESH_GUIDE</td><td>remesh_guide</td><td>否</td><td>0.045534</td><td>移动 AGRT_GUIDE_HEAD_002 继续增长。</td></tr>
+          <tr><td>AGRT_CURVE_003_REMESH_GUIDE</td><td>remesh_guide</td><td>否</td><td>0.044023</td><td>确认它是结构转折还是需要 reject。</td></tr>
+          <tr><td>AGRT_CURVE_004_REMESH_GUIDE</td><td>remesh_guide</td><td>否</td><td>0.026864</td><td>保留为局部导向或等待合并。</td></tr>
+          <tr><td>AGRT_CURVE_005_BOTH</td><td>both</td><td>是</td><td>0.025657</td><td>可能同时作为 remesh guide 和 UV seam。</td></tr>
+          <tr><td>AGRT_CURVE_006_REMESH_GUIDE</td><td>remesh_guide</td><td>否</td><td>0.023180</td><td>如果只是局部噪声，改成 reject。</td></tr>
+          <tr><td>AGRT_CURVE_007_BOTH</td><td>both</td><td>是</td><td>0.021973</td><td>检查闭合是否真实围绕边界。</td></tr>
+          <tr><td>AGRT_CURVE_008_REMESH_GUIDE</td><td>remesh_guide</td><td>否</td><td>0.019240</td><td>候选较短，优先级最低。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel" style="margin-top: 16px;">
+      <h2>可打开文件</h2>
+      <div class="files">
+        <span class="file-link">从零开始练习工程：..\..\..\BlendFiles\AgentTopo\GraceRetopo_从零开始练习.blend</span>
+        <a class="file-link" href="how_to_use_feature_curve_lab.html">中文点击说明</a>
+        <span class="file-link">预生成候选线演示 blend：不进公开仓库，需要时从 BlendFiles 或历史实验资产恢复。</span>
+        <span class="file-link">增长段示例 blend：不进公开仓库，需要时从 BlendFiles 或历史实验资产恢复。</span>
+        <a class="file-link" href="feature_curve_lab_report.json">feature_curve_lab_report.json</a>
+        <span class="file-link">增长段 report：不进公开仓库，需要时从历史实验资产恢复。</span>
+        <span class="file-link">plugin 文件夹：已合并到仓库根目录 addon\grace_agent_retopo。</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.blend
+*.blend1
+*.blend2
+*.tmp
+.tmp/
+runs/
+lod_work/
+dist/stage_*/
+dist/*.zip
+reports/_scratch/
+.DS_Store
+Thumbs.db

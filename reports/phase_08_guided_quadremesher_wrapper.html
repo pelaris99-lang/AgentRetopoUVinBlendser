@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Grace Retopo 第 8 阶段验收：封装 QuadRemesher</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111316;
+      --panel: #1b1f24;
+      --panel2: #242a31;
+      --text: #eef2f5;
+      --muted: #aeb8c2;
+      --line: #38414b;
+      --accent: #ffd84a;
+      --ok: #56f080;
+      --warn: #ffad45;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
+      line-height: 1.62;
+    }
+    main { max-width: 1180px; margin: 0 auto; padding: 28px; }
+    h1 { margin: 0 0 8px; font-size: 30px; }
+    h2 { margin: 0 0 12px; font-size: 21px; }
+    p { margin: 0 0 10px; color: var(--muted); }
+    code {
+      background: #262c33;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 2px 6px;
+      color: var(--text);
+    }
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      padding: 18px;
+      margin-top: 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--panel2);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .ok { color: var(--ok); font-weight: 700; }
+    .warn { color: var(--warn); font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { border-bottom: 1px solid var(--line); padding: 10px; text-align: left; vertical-align: top; }
+    th { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>第 8 阶段验收：QuadRemesher 已封装进 Grace Retopo</h1>
+    <p>目标：你不需要切到 QuadRemesher 面板。采样、引导线、用途标记、执行重拓扑都在 <code>Grace Retopo</code> 里完成。</p>
+
+    <section class="panel">
+      <h2>已完成</h2>
+      <div class="grid">
+        <div class="card">
+          <p class="ok">插件已安装并激活</p>
+          <p>后台验证：<code>addon_utils.check("grace_agent_retopo") == (True, True)</code>。</p>
+        </div>
+        <div class="card">
+          <p class="ok">新增第 5 步</p>
+          <p>面板新增 <code>5 执行重拓扑</code>，自动加载本机 QuadRemesher 并运行。</p>
+        </div>
+        <div class="card">
+          <p class="ok">引导线会参与 QR</p>
+          <p><code>AGRT_CURVE_*</code> 会按用途投射为材质边界、锐边和 UV seam。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>你怎么操作</h2>
+      <table>
+        <thead>
+          <tr><th>顺序</th><th>动作</th><th>目的</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>点 <code>1 采样点云</code></td><td>先看高频、低频、持久点云，不直接出线。</td></tr>
+          <tr><td>2</td><td>点 <code>2 生成候选线</code></td><td>生成黄线和橙色引导头。</td></tr>
+          <tr><td>3</td><td>点 <code>3 找到引导头</code></td><td>自动选中当前要监督的引导头。</td></tr>
+          <tr><td>4</td><td>点 <code>4 增长一段引导线</code></td><td>只增长一小段，等你检查。错了就点 <code>撤回上一段</code>。</td></tr>
+          <tr><td>5</td><td>点 <code>给 QR</code>、<code>给 UV</code>、<code>两者</code>、<code>废弃</code></td><td>告诉插件这条线后面怎么用。</td></tr>
+          <tr><td>6</td><td>点 <code>5 执行重拓扑</code></td><td>插件复制源网格、投射引导、设置 QR 参数、运行 QuadRemesher。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>验证结果</h2>
+      <table>
+        <tbody>
+          <tr><th>注册验证</th><td>面板存在，场景设置存在，<code>run_guided_quadremesher</code> 和 <code>set_curve_role</code> 操作符存在。</td></tr>
+          <tr><th>安装验证</th><td>启动脚本现在调用 Blender 的 add-on enable 路径，验证为已启用状态。</td></tr>
+          <tr><th>QR 烟测</th><td>小型目标测试生成 <code>AGRT_QR_RESULT_Cube</code>，结果为 240 个四边面。</td></tr>
+          <tr><th>曲线引导烟测</th><td>1 条 <code>AGRT_CURVE_001_BOTH</code> 被检测，投射并标记 3 条源网格边，然后完成重拓扑。</td></tr>
+          <tr><th>从零工程验证</th><td><code>GraceRetopo_从零开始练习.blend</code> 仍然没有预生成 <code>AGRT_</code> 对象，高模源网格保持活动对象。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>当前边界</h2>
+      <p class="warn">这版已经能走通，但曲线投射还是最近边标记，不是最终的“沿表面最优路径求解”。</p>
+      <p>下一步应该做：手动 pin 点、闭合曲线按钮、曲线到表面 geodesic 路径、以及重拓扑结果与原高模的多角度视觉对比页。</p>
+    </section>
+  </main>
+</body>
+</html>

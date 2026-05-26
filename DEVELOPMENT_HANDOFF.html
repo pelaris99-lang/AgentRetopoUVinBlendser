@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>Grace Agent Retopo 开发交接</title>
+  <style>
+    body{font-family:"Microsoft YaHei",Arial,sans-serif;margin:0;background:#f7f8fa;color:#20242a;line-height:1.65}
+    header{background:#111827;color:#fff;padding:28px 36px}
+    main{max-width:1080px;margin:0 auto;padding:28px 32px 46px}
+    h1{margin:0;font-size:27px}
+    h2{margin-top:28px;border-bottom:1px solid #d6dce4;padding-bottom:6px}
+    code{font-family:Consolas,monospace;background:#e9edf2;padding:2px 5px;border-radius:4px}
+    pre{background:#111827;color:#f9fafb;padding:14px;border-radius:7px;overflow:auto}
+    .card{background:#fff;border:1px solid #d6dce4;border-radius:7px;padding:16px 18px;margin:14px 0}
+    .risk{border-left:5px solid #b42318}
+    .ok{border-left:5px solid #16803c}
+    table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #d6dce4}
+    th,td{border-bottom:1px solid #e5e9ef;padding:8px 10px;text-align:left;vertical-align:top}
+    th{background:#eef2f6}
+  </style>
+</head>
+<body>
+<header>
+  <h1>Grace Agent Retopo 开发交接</h1>
+  <div>搬家包日期：2026-05-25。默认语言：中文。核心原则：主要操作都在 Grace Retopo 面板里完成。</div>
+</header>
+<main>
+  <section class="card ok">
+    <strong>当前可用状态：</strong>
+    插件是 <code>0.1.0-research-prototype</code>，可安装、可打开 Grace Retopo 面板，可做 mesh 扫描、方案规划、特征曲线实验、引导线增长、LOD/QR 批处理入口、UV 计划和 UV 覆盖渲染。
+  </section>
+
+  <h2>必须保留的产品方向</h2>
+  <ul>
+    <li>用户不应在流程中切到其它插件面板；QuadRemesher 只是后台能力，入口和规范应留在 Grace Retopo 面板。</li>
+    <li>范例工程要从零可操作；保留的起点是 <code>..\BlendFiles\AgentTopo\GraceRetopo_从零开始练习.blend</code>，不要再把 <code>.blend</code> 放回插件工程目录。</li>
+    <li>用户可监督：采样、候选线、找头、增长、标记用途、执行 QR、QA 报告，都应留下可见状态和报告。</li>
+    <li>不要把自动分类说成目视分类。当前语义/类别分桶如果来自名称规则，必须标注为自动分桶。</li>
+  </ul>
+
+  <h2>已做过的关键成果</h2>
+  <table>
+    <thead><tr><th>模块</th><th>状态</th><th>入口</th></tr></thead>
+    <tbody>
+      <tr><td>Grace Retopo 面板</td><td>可用，已加入 LOD / QR 批处理区块。</td><td><code>addon\grace_agent_retopo\operators.py</code></td></tr>
+      <tr><td>QuadRemesher 适配</td><td>可调用外部 QR 插件；缺 QR 时仍需更友好提示。</td><td><code>quadremesher_adapter.py</code>、<code>quadremesher_guides.py</code></td></tr>
+      <tr><td>特征曲线实验</td><td>可采样、找候选头、增长段；仍需更强的手动 pin 交互和结束线体验。</td><td><code>feature_curve_lab.py</code></td></tr>
+      <tr><td>LOD 批处理</td><td>有全量密度扫描、批量 QR、明亮 QA 重渲染、整理结果 blend 脚本。</td><td><code>scripts\lod_*.py</code></td></tr>
+      <tr><td>QA HTML</td><td>保留阶段报告；大规模图片目录不进搬家包。</td><td><code>reports\*.html</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>下一步优先级</h2>
+  <ol>
+    <li>把“结束当前线 / 闭合曲线”做成面板按钮，并保证写入可恢复状态。</li>
+    <li>把“用户手动 pin 下一点 / 橙色头作为强制下一目标”做成清晰交互。</li>
+    <li>继续把曲线投射从最近边标记升级为沿表面路径求解。</li>
+    <li>把 LOD / QR 批处理入口从脚本驱动继续面板化，但保留人工检查和停止机制。</li>
+    <li>重新生成小而清晰的 QA HTML：源、结果、引导线覆盖、关键角度，不要再堆无索引的大图。</li>
+  </ol>
+
+  <h2>验证命令</h2>
+  <p>从搬家包根目录运行：</p>
+  <pre>&amp; 'C:\SiyuanApps\Art\blender.exe' --background --factory-startup --python 'scripts\verify_package_blender.py'</pre>
+
+  <h2>外部依赖</h2>
+  <div class="card risk">
+    <p><code>Blender 5.1+</code>：插件元信息按 Blender 5.1 写的。</p>
+    <p><code>QuadRemesher</code>：QR 执行依赖外部插件安装和授权。本包不包含其商业插件本体。</p>
+    <p><code>GraceSwat 高模工程</code>：本包不保存 1GB 级历史结果。需要继续处理大工程时，重新指定用户工程路径或从外部备份恢复。</p>
+  </div>
+</main>
+</body>
+</html>

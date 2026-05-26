@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grace Agent Retopo 研究总报告</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --panel: #fff;
+      --ink: #172033;
+      --muted: #657083;
+      --line: #d9deea;
+      --accent: #245f9f;
+      --ok: #1f8a5b;
+      --warn: #ad6b00;
+      --bad: #b42318;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    }
+    header {
+      padding: 34px 40px;
+      background: #111827;
+      color: #fff;
+    }
+    header h1 { margin: 0 0 8px; font-size: 30px; letter-spacing: 0; }
+    header p { margin: 0; color: #cbd5e1; }
+    main { max-width: 1120px; margin: 24px auto 60px; padding: 0 24px; }
+    section {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 24px;
+      margin: 18px 0;
+      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+    }
+    h2 { margin: 0 0 12px; font-size: 20px; }
+    h3 { margin: 18px 0 8px; font-size: 16px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { border-bottom: 1px solid var(--line); padding: 9px 8px; text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-size: 12px; text-transform: uppercase; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .card { border: 1px solid var(--line); border-radius: 8px; padding: 14px; background: #fbfcff; }
+    .label { color: var(--muted); font-size: 12px; }
+    .value { font-weight: 700; font-size: 20px; }
+    .ok { color: var(--ok); }
+    .warn { color: var(--warn); }
+    .bad { color: var(--bad); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { background: #edf2f7; padding: 1px 5px; border-radius: 4px; }
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } main { padding: 0 14px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Grace Agent Retopo 研究总报告</h1>
+    <p>2026-05-25 · 从纯研究转入 v0.1 插件整理</p>
+  </header>
+  <main>
+    <section>
+      <h2>结论</h2>
+      <p>研究已经足够支撑第一版插件原型。当前可靠路线不是单按钮全自动，而是 Agent 先分类、提取源网格 guide、运行全局候选、清理小碎片、固定视角 QA、再进入人工 guide 检查和 UV 阶段。</p>
+      <div class="grid">
+        <div class="card"><div class="label">实验记录</div><div class="value">000-026</div></div>
+        <div class="card"><div class="label">当前插件阶段</div><div class="value warn">0.1 research</div></div>
+        <div class="card"><div class="label">推荐主引擎</div><div class="value ok">QuadRemesher + Agent Guides</div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>当前最佳候选</h2>
+      <table>
+        <thead><tr><th>对象</th><th>路线</th><th>结果</th><th>视觉差异</th><th>判断</th></tr></thead>
+        <tbody>
+          <tr><td><code>Merged_G9o.081</code></td><td>QuadRemesher target 20k adaptive 70</td><td>25,380 faces; 25,366 quads; 14 tris</td><td>changed-pixel ratio 0.001862</td><td>保留为衣物/管状基线，需 guide 和 cleanup</td></tr>
+          <tr><td><code>Merged_G9o.086</code></td><td>QuadRemesher target 30k adaptive 60</td><td>29,865 faces; all quads</td><td>changed-pixel ratio 0.001002</td><td>保留为 organic body 基线，后续测 template transfer</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>最重要教训</h2>
+      <table>
+        <tbody>
+          <tr><td>Quadriflow</td><td>直接跑 `.081` 失败，不能作为这批资产主路线。</td></tr>
+          <tr><td>Voxel fallback</td><td>机械可行，但细节损失太大，只能做 proxy。</td></tr>
+          <tr><td>Sharp normals</td><td>能接入 QuadRemesher，但三角面更多，不应默认启用。</td></tr>
+          <tr><td>UV baseline</td><td>边界 + 角度 seam 能展开，但 checker 视觉拒绝。</td></tr>
+          <tr><td>Boundary loops</td><td>候选上的边界 loop 是 artifact；源网格边界证据存在但碎，需要 remesh 前提取并聚类。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>插件现状</h2>
+      <p>插件面板位置：<code>View3D > Sidebar > Grace Retopo</code></p>
+      <table>
+        <thead><tr><th>按钮</th><th>状态</th><th>作用</th></tr></thead>
+        <tbody>
+          <tr><td>Probe Meshes</td><td>Working</td><td>生成 mesh inventory JSON</td></tr>
+          <tr><td>Plan Retopo</td><td>Working</td><td>分类对象并生成路线计划</td></tr>
+          <tr><td>Batch Retopo</td><td>Prototype</td><td>执行或 dry-run 策略</td></tr>
+          <tr><td>Plan UV</td><td>Working</td><td>生成 UV inventory 和 semantic seam plan</td></tr>
+          <tr><td>Render UV Guides</td><td>Working</td><td>渲染红/蓝 guide overlay</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>下一步</h2>
+      <ol>
+        <li>把 visual compare 和 tiny-component cleanup 提升为插件按钮。</li>
+        <li>实现 source boundary-chain clustering。</li>
+        <li>把源 guide 转成 material / seam / density constraints。</li>
+        <li>对 `.081` 做第一版语义 UV unwrap。</li>
+        <li>对 `.086` 开始 template transfer spike。</li>
+      </ol>
+      <p>详细 Markdown 版见 <a href="../docs/RESEARCH_REPORT_2026-05-25.md">docs/RESEARCH_REPORT_2026-05-25.md</a>。</p>
+    </section>
+  </main>
+</body>
+</html>

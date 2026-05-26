@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>Grace Agent Retopo 搬家包入口</title>
+  <style>
+    body{font-family:"Microsoft YaHei",Arial,sans-serif;margin:0;background:#f7f8fa;color:#1f2933;line-height:1.65}
+    header{background:#15202b;color:#fff;padding:30px 36px}
+    main{max-width:980px;margin:0 auto;padding:28px 32px 44px}
+    h1{margin:0;font-size:28px}
+    h2{margin-top:28px;border-bottom:1px solid #d8dee6;padding-bottom:6px}
+    code{font-family:Consolas,monospace;background:#e9edf2;padding:2px 5px;border-radius:4px}
+    .card{background:#fff;border:1px solid #d8dee6;border-radius:7px;padding:16px 18px;margin:14px 0}
+    .warn{border-left:5px solid #d97706}
+    .ok{border-left:5px solid #16803c}
+    ul{padding-left:22px}
+  </style>
+</head>
+<body>
+<header>
+  <h1>Grace Agent Retopo 搬家包入口</h1>
+  <div>目标：只保留能安装、能验证、能继续开发的最小可用包。</div>
+</header>
+<main>
+  <section class="card ok">
+    <strong>先打开这个包：</strong>
+    <code>C:\Users\Siyuan Ouyang\OneDrive\Art\3D\CodexWorkSpace\AgentTopo</code>
+  </section>
+
+  <h2>最短使用路径</h2>
+  <ol>
+    <li>在 Blender 中安装 <code>dist\grace_agent_retopo_*.zip</code>。</li>
+    <li>启用插件 <code>Grace Agent Retopo</code>。</li>
+    <li>打开 3D View 侧栏：<code>View3D &gt; Sidebar &gt; Grace Retopo</code>。</li>
+    <li>需要从零练习时，打开 <code>..\BlendFiles\AgentTopo\GraceRetopo_从零开始练习.blend</code>。</li>
+  </ol>
+
+  <h2>目录说明</h2>
+  <div class="card">
+    <p><code>addon\grace_agent_retopo</code>：插件源码。继续开发时主要改这里。</p>
+    <p><code>dist</code>：可直接安装进 Blender 的 zip 包。</p>
+    <p><code>scripts</code>：开发、验证、LOD 批处理和报告生成脚本。</p>
+    <p><code>docs</code>：保留下来的轻量开发文档和实验索引。</p>
+    <p><code>examples</code>：只保留说明页面和少量说明资产；真实 <code>.blend</code> 放在工作区根目录 <code>BlendFiles</code>。</p>
+    <p><code>reports</code>：关键阶段中文 HTML 报告，不包含大图批量产物。</p>
+  </div>
+
+  <h2>重要边界</h2>
+  <div class="card warn">
+    <p>这个包不包含 Blender、QuadRemesher 本体、用户工程大文件、1GB 级 LOD 结果 blend、跑批截图目录。</p>
+    <p>QuadRemesher 相关功能需要目标机器已经安装并授权 QuadRemesher 插件；本包只保留 Grace 面板入口、调用逻辑、QA 和批处理脚本。</p>
+  </div>
+
+  <h2>继续开发入口</h2>
+  <ul>
+    <li>当前状态和下一步：<code>DEVELOPMENT_HANDOFF.html</code></li>
+    <li>包内容和刻意排除项：<code>PACKAGE_MANIFEST.html</code></li>
+    <li>原始 README：<code>README.original.md</code></li>
+    <li>原始安装说明：<code>INSTALL.original.md</code></li>
+    <li>插件状态：<code>docs\PLUGIN_STATUS.md</code></li>
+    <li>监督式曲线流程：<code>docs\SUPERVISED_FEATURE_CURVE_WORKFLOW.md</code></li>
+  </ul>
+</main>
+</body>
+</html>

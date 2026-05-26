@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Retopo UV in Blender</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #171717;
+      --muted: #5f6368;
+      --line: #d8dadd;
+      --paper: #f7f7f4;
+      --accent: #0f766e;
+      --accent-2: #b45309;
+      --panel: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.55;
+    }
+    header {
+      min-height: 86vh;
+      display: grid;
+      grid-template-columns: minmax(280px, 0.95fr) minmax(320px, 1.05fr);
+      gap: 36px;
+      align-items: center;
+      padding: 56px clamp(20px, 5vw, 72px) 42px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(90deg, #f4f1eb 0%, #f7f7f4 42%, #e9f2f1 100%);
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(38px, 7vw, 86px);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+    h2 {
+      margin: 0 0 16px;
+      font-size: 24px;
+      letter-spacing: 0;
+    }
+    p { margin: 0 0 16px; }
+    .lede {
+      max-width: 660px;
+      margin-top: 24px;
+      font-size: 19px;
+      color: #323232;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .actions a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      padding: 9px 14px;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      text-decoration: none;
+      background: #fff;
+    }
+    .actions a.primary {
+      background: var(--ink);
+      color: #fff;
+    }
+    .preview {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      align-items: stretch;
+    }
+    .preview figure {
+      margin: 0;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .preview img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      background: #e8e8e3;
+    }
+    .preview figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 44px 20px 64px;
+    }
+    section {
+      padding: 30px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .tile {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 18px;
+      min-height: 150px;
+    }
+    .tile strong {
+      display: block;
+      margin-bottom: 10px;
+    }
+    code {
+      font-family: Consolas, Monaco, monospace;
+      background: #ececea;
+      padding: 2px 5px;
+    }
+    pre {
+      overflow: auto;
+      padding: 16px;
+      background: #171717;
+      color: #f5f5f5;
+    }
+    .status {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 10px 18px;
+      margin-top: 10px;
+    }
+    .status div {
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+    }
+    .status .label {
+      color: var(--muted);
+    }
+    @media (max-width: 860px) {
+      header { grid-template-columns: 1fr; min-height: auto; }
+      .grid { grid-template-columns: 1fr; }
+      .status { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Agent Retopo UV in Blender</h1>
+      <p class="lede">A supervised Blender research add-on for turning dense character meshes into inspectable retopo plans, editable guide geometry, QA evidence, and UV seam proposals.</p>
+      <div class="actions">
+        <a class="primary" href="README.md">Read the README</a>
+        <a href="docs/ENGINEERING.md">Engineering Notes</a>
+        <a href="RELEASE_NOTES.md">Release Notes</a>
+      </div>
+    </div>
+    <div class="preview" aria-label="Feature curve lab previews">
+      <figure>
+        <img src="examples/feature_curve_lab/assets/feature_curve_lab_front.png" alt="Feature curve lab front view">
+        <figcaption>Feature clouds and guide heads, front view.</figcaption>
+      </figure>
+      <figure>
+        <img src="examples/feature_curve_lab/assets/feature_curve_lab_three_quarter.png" alt="Feature curve lab three-quarter view">
+        <figcaption>Persistent candidates for supervised curve growth.</figcaption>
+      </figure>
+    </div>
+  </header>
+  <main>
+    <section>
+      <h2>What This Release Is</h2>
+      <div class="status">
+        <div class="label">Version</div><div><code>0.1.0-research-prototype</code></div>
+        <div class="label">Blender Add-on</div><div><code>grace_agent_retopo</code></div>
+        <div class="label">Primary Surface</div><div><code>View3D &gt; Sidebar &gt; Grace Retopo</code></div>
+        <div class="label">Release Boundary</div><div>Source, docs, scripts, curated reports, and lightweight visual assets. Production <code>.blend</code> files stay outside the repo.</div>
+      </div>
+    </section>
+    <section>
+      <h2>Workflow</h2>
+      <div class="grid">
+        <div class="tile"><strong>1. Probe</strong>Inventory the dense mesh and write data that can be reviewed before any destructive operation.</div>
+        <div class="tile"><strong>2. Guide</strong>Create editable QuadRemesher guide copies, feature clouds, persistent curve candidates, and guide heads.</div>
+        <div class="tile"><strong>3. Verify</strong>Use JSON metrics, UV overlays, and curated reports to decide whether the next pass is worth keeping.</div>
+      </div>
+    </section>
+    <section>
+      <h2>Install Package</h2>
+      <p>Generate the Blender install zip locally:</p>
+      <pre><code>powershell -ExecutionPolicy Bypass -File .\scripts\package_addon.ps1 -Version 0.1.0</code></pre>
+      <p>The zip should contain only <code>grace_agent_retopo/</code> at the top level.</p>
+    </section>
+  </main>
+</body>
+</html>
